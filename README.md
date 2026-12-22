@@ -45,11 +45,13 @@ Métricas (Silhouette / Confiança Calibrada / Margem 1ª vs 2ª equipe) + Downl
 
 ![Benchmark no Teste Cego v4](docs/img/benchmark.png)
 
-<!--
-### Capturas da Interface Streamlit
+
+### Dashboard de Clustering Automático
 ![Dashboard Principal](docs/img/app-dashboard.png)
+
+### Teste Rápido de Classificação (Tempo Real)
 ![Teste Rápido em Tempo Real](docs/img/app-teste-rapido.png)
--->
+
 
 ---
 
