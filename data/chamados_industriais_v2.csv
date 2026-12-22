@@ -1,0 +1,51 @@
+id,descricao
+MNT-101,O disjuntor da linha de envase desarmou duas vezes no turno da manhã.
+MNT-102,Cheiro forte de fio queimado saindo do painel elétrico do compressor.
+MNT-103,Inversor de frequência da esteira 4 piscando erro F005 e sem partir.
+MNT-104,Queda de energia rápida fez todos os quadros de comando da célula B desligarem.
+MNT-105,Tomada industrial 380V da área de solda está com o pino derretido.
+MNT-106,Contator da bomba de recalque está estalando e não atraca direito.
+MNT-107,"Refletores da área de carregamento queimaram, está muito escuro para o turno da noite."
+MNT-108,Bateria do nobreak do servidor da fábrica não está segurando carga.
+MNT-109,Motor trifásico da furadeira de bancada está roncando mas não gira.
+MNT-110,Cabo de força do forno elétrico está descascado perto do conector.
+MNT-111,Correia dentada da máquina de corte está desfiando e soltando fiapos.
+MNT-112,Barulho metálico alto no rolamento do tambor da betoneira.
+MNT-113,Folga excessiva na caixa de redução da empacotadora.
+MNT-114,Eixo principal da lixadeira está com vibração fora do normal.
+MNT-115,Engrenagem da rosca sem-fim quebrou um dente durante a operação.
+MNT-116,Polia do ventilador industrial está desalinhada e aquecendo a correia.
+MNT-117,Corrente da esteira elevatória arrebentou e travou o rolo.
+MNT-118,Mancal traseiro da serra está secando a graxa e rangendo muito.
+MNT-119,Amortecedor da base vibratória da peneira está rachado.
+MNT-120,Acoplamento elástico do motor-bomba está gasto e dando trancos.
+MNT-121,Sensor óptico da esteira não está lendo as caixas que passam.
+MNT-122,CLP da célula robótica perdeu comunicação Ethernet com o supervisório.
+MNT-123,Tela touch da IHM da seladora está congelada e não aceita comandos.
+MNT-124,Sensor indutivo de fim de curso do portão da máquina não aciona o sinal.
+MNT-125,Transmissor de temperatura do tanque está marcando 999 graus direto.
+MNT-126,Cortina de segurança óptica da prensa está bloqueando o ciclo sem obstrução.
+MNT-127,Encoder incremental da embaladora está contando pulsos errados.
+MNT-128,"Falha de leitura na balança eletrônica de dosagem, peso varia sozinho."
+MNT-129,Módulo de entrada digital do CLP na linha 3 está sem acender os LEDs.
+MNT-130,Rotina automática do robô paletizador trava sempre na etapa de soltar a caixa.
+MNT-131,Mangueira hidráulica do braço da prensa está gotejando óleo no chão.
+MNT-132,Rede de ar comprimido está com pressão baixa e os pistões não têm força.
+MNT-133,Válvula solenoide pneumática está vazando ar direto pelo escape.
+MNT-134,Cilindro de avanço da guilhotina está voltando devagar e engasgando.
+MNT-135,Reservatório de óleo hidráulico da injetora está abaixo do nível mínimo.
+MNT-136,Filtro regulador de ar (FRL) da linha 2 está saturado de água e óleo.
+MNT-137,Bomba hidráulica está fazendo cavitação e espumando o fluido.
+MNT-138,Conector engate rápido da mangueira pneumática soltou sob pressão.
+MNT-139,Válvula de alívio do circuito hidráulico não está mantendo a regulagem.
+MNT-140,Vedação do pistão de elevação da plataforma está vazando fluido.
+MNT-141,Goteira grande no telhado do galpão de expedição pingando perto dos paletes.
+MNT-142,Ar-condicionado da sala de TI não está gelando e a sala passou de 30°C.
+MNT-143,Portão eletrônico da doca 1 emperrou no trilho e não fecha totalmente.
+MNT-144,Vazamento na tubulação de água fria da torre de resfriamento.
+MNT-145,Piso industrial do corredor principal está com buracos atrapalhando a empilhadeira.
+MNT-146,Chiller central parou de circular água gelada para as injetoras.
+MNT-147,Exaustor de teto da fundição não está dando conta de tirar a fumaça.
+MNT-148,Ralo do vestiário está entupido e voltando água para o corredor.
+MNT-149,Fechadura eletromagnética da porta da portaria não está travando.
+MNT-150,Calha da fachada lateral transbordando água de chuva para dentro do depósito.

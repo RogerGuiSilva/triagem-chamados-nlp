@@ -1,0 +1,51 @@
+id,descricao
+OP-201,Fusível NH do quadro geral da injetora 3 abriu durante o pico de carga.
+OP-202,Relé térmico do motor do exaustor desarmou três vezes seguidas hoje.
+OP-203,Luminária LED do galpão de pintura está piscando direto e apagando.
+OP-204,Aterramento da bancada de testes está dando choque leve na carcaça.
+OP-205,Transformador de comando do painel 04 está fazendo zumbido alto e esquentando.
+OP-206,Soft-starter da bomba de água gelada travou em falha de subtensão.
+OP-207,Chave seletora manual/automático da serra está com mau contato interno.
+OP-208,Extensão elétrica da manutenção móvel está com plugue derretido.
+OP-209,Fonte 24V DC do painel de distribuição caiu para 18V e não estabiliza.
+OP-210,Carregador de baterias das empilhadeiras elétricas não inicia a carga.
+OP-211,Fuso de esferas do torno CNC está com folga axial na inversão de sentido.
+OP-212,Pinhão da transmissão da empilhadeira apresenta desgaste acentuado nos dentes.
+OP-213,Guia linear da mesa de corte está enroscando em um ponto do curso.
+OP-214,Tambor tracionador da correia transportadora está patinando com carga cheia.
+OP-215,Coxim de borracha do gerador rasgou e a máquina está vibrando no piso.
+OP-216,Bucha do braço oscilante da dobradeira está gasta e fazendo estalo.
+OP-217,Polia em V do compressor secundário está empenada e soltando poeira.
+OP-218,Freio mecânico da talha elétrica está escorregando quando segura a peça.
+OP-219,Eixo cardan do agitador do tanque apresenta desbalanceamento em alta rotação.
+OP-220,Corrente de rolos da envasadora está esticada demais e aquecendo a engrenagem.
+OP-221,Sensor ultrassônico de nível do silo está marcando leitura fixa em zero.
+OP-222,Cabo Profinet da estação de paletização está rompido e gerando falha de rede.
+OP-223,Botão de emergência da esteira não reseta o relé de segurança no CLP.
+OP-224,Termopar tipo K da extrusora está oscilando 40 graus acima da temperatura real.
+OP-225,Câmera de visão industrial não está reconhecendo o código de barras das caixas.
+OP-226,Atuador elétrico proporcional da válvula de vapor não responde ao sinal 4-20mA.
+OP-227,Display da balança integradora apagou depois da última atualização de firmware.
+OP-228,Servoacionamento do eixo X está perdendo sincronismo no retorno para o home.
+OP-229,Módulo de saída analógica do rack remoto não está enviando tensão para o inversor.
+OP-230,Supervisório SCADA perdeu o histórico de alarmes das últimas seis horas.
+OP-231,Manômetro da linha principal de ar comprimido está travado em 6 bar mesmo sem ar.
+OP-232,Cilindro hidráulico da prensa de enfardar está com risco na haste e babando óleo.
+OP-233,Purga automática do separador de condensado não está drenando a água do ar.
+OP-234,Válvula direcional 4/3 vias da máquina de injeção travou no centro.
+OP-235,Conexão giratória pneumática da mesa indexadora está soprando ar direto.
+OP-236,Pressostato do compressor principal não desarma ao atingir a pressão máxima.
+OP-237,Elemento filtrante do retorno hidráulico está saturado e o alarme de bypass acendeu.
+OP-238,Tubo de nylon da linha de sopro da sopradora dobrou e cortou a vazão de ar.
+OP-239,Acumulador hidráulico perdeu a pré-carga de nitrogênio e está dando golpe.
+OP-240,Bomba de engrenagens da unidade hidráulica não gera pressão acima de 50 bar.
+OP-241,Cortina de ar da entrada da expedição não está ligando quando o portão abre.
+OP-242,Revestimento da parede da câmara fria está estufando por infiltração.
+OP-243,Bomba de incêndio jockey da casa de bombas está entrando a cada 5 minutos.
+OP-244,Duto de exaustão da copa dos funcionários está soltando cheiro de gordura.
+OP-245,Janela basculante do segundo andar da produção não fecha a trava superior.
+OP-246,Bebedouro industrial do setor de usinagem não está gelando a água.
+OP-247,Tampa de inspeção da caixa de gordura externa quebrou com a passagem de caminhão.
+OP-248,Sensor de presença do banheiro da fábrica não está apagando a luz.
+OP-249,Grade de proteção do ralo pluvial da doca 3 está solta e fazendo barulho.
+OP-250,Sistema de ventilação mecânica do almoxarifado está com vazão muito fraca.
