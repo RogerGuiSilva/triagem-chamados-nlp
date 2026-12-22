@@ -41,6 +41,18 @@ Métricas (Silhouette / Confiança Calibrada / Margem 1ª vs 2ª equipe) + Downl
 
 ---
 
+## 📸 Benchmark Visual
+
+![Benchmark no Teste Cego v4](docs/img/benchmark.png)
+
+<!--
+### Capturas da Interface Streamlit
+![Dashboard Principal](docs/img/app-dashboard.png)
+![Teste Rápido em Tempo Real](docs/img/app-teste-rapido.png)
+-->
+
+---
+
 ## 📊 Resultados Reais & Teste Cego (Benchmark)
 
 Todos os experimentos industriais foram avaliados em bases de **50 chamados** divididos igualmente em 5 áreas (*Elétrica*, *Mecânica*, *Automação/CLP*, *Hidráulica/Pneumática*, *Predial/Utilidades*), sendo **`v4` um conjunto de teste cego totalmente inédito** (sem ajuste de vocabulário):
