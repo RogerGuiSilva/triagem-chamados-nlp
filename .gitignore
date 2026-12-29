@@ -3,6 +3,7 @@ __pycache__/
 *.py[cod]
 *$py.class
 *.egg-info/
+.pytest_cache/
 dist/
 build/
 
@@ -20,9 +21,9 @@ output/
 *.tmp
 output.txt
 
-# Scripts temporários de teste e avaliação
-eval_*.py
-test_*.py
+# Scripts temporários de teste e avaliação (na raiz)
+/eval_*.py
+/test_*.py
 
 # IDEs e Sistema Operacional
 .vscode/
