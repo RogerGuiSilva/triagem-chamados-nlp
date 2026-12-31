@@ -27,6 +27,12 @@ from clustering import (
 PROJECT_DIR = Path(__file__).resolve().parent
 SAMPLE_DATA_PATH = PROJECT_DIR / "data" / "chamados.csv"
 _INDUSTRIAL_AREAS = ["Elétrica", "Mecânica", "Automação/CLP", "Hidráulica/Pneumática", "Predial/Utilidades"]
+_INDUSTRIAL_EXPECTED_COLS = {"id", "descricao"}
+_INDUSTRIAL_DATASET_SHA256 = {
+    # SHA-256 normalizado com fins de linha LF (compatível entre Windows/CRLF e Linux/LF).
+    "chamados_industriais_v2.csv": "d330358b65e8cb805a5b0db539e285fc2dbe4d102e0095e85e3bb4d498972ba1",
+    "chamados_industriais_v3.csv": "946d8bfb68210bd695301f2a1881f1460534470620d043b36055b2832d52b976",
+}
 
 st.set_page_config(
     page_title="Triagem Inteligente de Chamados",
@@ -68,18 +74,41 @@ def get_model(model_name: str = DEFAULT_MODEL_NAME):
     return load_embedding_model(model_name)
 
 
+def _assign_positional_industrial_labels(df_part: pd.DataFrame, fname: str) -> pd.DataFrame:
+    """Atribui rótulos por posição (10 exemplos/equipe) apenas para CSVs originais validados.
+
+    Nota: os arquivos v2 e v3 não possuem coluna 'equipe'. Validar a quantidade de linhas
+    isoladamente não garante a ordem correta; por isso também conferimos colunas esperadas
+    e o SHA-256 do arquivo original antes da atribuição posicional.
+    """
+    if "equipe" in df_part.columns:
+        return df_part
+    if not _INDUSTRIAL_EXPECTED_COLS.issubset(df_part.columns):
+        raise ValueError(f"Estrutura inesperada em {fname}: colunas esperadas {sorted(_INDUSTRIAL_EXPECTED_COLS)}.")
+    if len(df_part) != 50:
+        raise ValueError(f"Quantidade inesperada de linhas em {fname}: {len(df_part)} (esperado: 50).")
+    out = df_part.copy()
+    out["equipe"] = [_INDUSTRIAL_AREAS[i // 10] for i in range(50)]
+    return out
+
+
 @st.cache_data(show_spinner=False)
 def load_preloaded_industrial_train() -> Optional[pd.DataFrame]:
-    """Carrega v2 + v3 combinados caso existam na pasta do projeto ou em data/."""
+    """Carrega v2 + v3 combinados caso existam e passem na validação de integridade."""
     frames: list[pd.DataFrame] = []
     for fname in ("chamados_industriais_v2.csv", "chamados_industriais_v3.csv"):
         for base in (PROJECT_DIR, PROJECT_DIR / "data"):
             fpath = base / fname
             if fpath.exists():
+                expected_hash = _INDUSTRIAL_DATASET_SHA256.get(fname)
+                normalized_bytes = fpath.read_bytes().replace(b"\r\n", b"\n")
+                actual_hash = hashlib.sha256(normalized_bytes).hexdigest()
+                if expected_hash and actual_hash != expected_hash:
+                    raise ValueError(
+                        f"Hash SHA-256 divergente em {fname}: atribuição posicional de rótulos abortada."
+                    )
                 df_part = pd.read_csv(fpath)
-                if "equipe" not in df_part.columns and len(df_part) == 50:
-                    df_part["equipe"] = [_INDUSTRIAL_AREAS[i // 10] for i in range(50)]
-                frames.append(df_part)
+                frames.append(_assign_positional_industrial_labels(df_part, fname))
                 break
     if not frames:
         return None
@@ -597,10 +626,11 @@ def main() -> None:
             margem_pp = pred.get("margem_confianca_pp", 0.0)
 
             res_col1, res_col2 = st.columns([2, 1])
+            conf_label = "Probabilidade estimada" if is_supervised else "Confiança relativa (softmax)"
             with res_col1:
                 st.success(
                     f"**Grupo sugerido:** Grupo {best['cluster_id']} — **{best['tema_grupo']}** "
-                    f"(Confiança calibrada: **{conf_cal:.1f}%** · Cosseno: {sim_pct:.1f}% · "
+                    f"({conf_label}: **{conf_cal:.1f}%** · Cosseno: {sim_pct:.1f}% · "
                     f"Margem sobre 2º: +{margem_pp:.1f} p.p.)"
                 )
                 st.progress(min(1.0, max(0.0, conf_cal / 100.0)))
@@ -612,7 +642,7 @@ def main() -> None:
                     columns={
                         "cluster_id": "Grupo",
                         "tema_grupo": "Tema",
-                        "confianca_calibrada": "Confiança (%)",
+                        "confianca_calibrada": "Prob. estimada (%)" if is_supervised else "Score rel. (%)",
                         "percentual_similaridade": "Cosseno (%)",
                     }
                 )

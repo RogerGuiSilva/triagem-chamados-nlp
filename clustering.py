@@ -561,7 +561,12 @@ def _compute_keyword_bonus_matrix(
 
 
 def _calibrated_confidence(scores_row: np.ndarray, temperature: float = 0.025) -> np.ndarray:
-    """Aplica softmax com temperatura para evidenciar a confiança relativa entre equipes."""
+    """Aplica softmax com temperatura fixa (score relativo entre equipes).
+
+    Nota: a temperatura padrão (0.025) não foi ajustada em conjunto independente
+    de calibração e não constitui probabilidade estatisticamente calibrada.
+    O nome da função é mantido apenas por compatibilidade.
+    """
     scaled = (scores_row - np.max(scores_row)) / max(temperature, 1e-6)
     exp_vals = np.exp(np.clip(scaled, -50.0, 0.0))
     return exp_vals / np.sum(exp_vals)
