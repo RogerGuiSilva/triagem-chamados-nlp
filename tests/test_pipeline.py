@@ -261,3 +261,136 @@ def test_supervised_logistic_regression_on_synthetic_embeddings():
     assert pred["melhor_grupo"]["tema_grupo"] == "Automação/CLP"
     assert pred["margem_confianca_pp"] > 30.0
     assert len(pred["ranking"]) == 3
+
+
+# ---------------------------------------------------------------------------
+# 4. Clustering, c-TF-IDF e robustez de dados
+# ---------------------------------------------------------------------------
+
+
+def test_cluster_embeddings_agglomerative_kmeans_and_edge_cases():
+    embs = np.array(
+        [
+            [1.0, 0.0, 0.0],
+            [0.98, 0.02, 0.0],
+            [0.0, 1.0, 0.0],
+            [0.02, 0.98, 0.0],
+        ],
+        dtype=np.float32,
+    )
+    assert cl.cluster_embeddings(np.empty((0, 3), dtype=np.float32)).tolist() == []
+    assert cl.cluster_embeddings(embs[:1]).tolist() == [0]
+
+    labels_agg = cl.cluster_embeddings(embs, method="agglomerative", n_clusters=2)
+    labels_km = cl.cluster_embeddings(embs, method="kmeans", n_clusters=2, random_state=42)
+    assert len(set(labels_agg.tolist())) == 2
+    assert len(set(labels_km.tolist())) == 2
+    assert labels_agg[0] == labels_agg[1]
+    assert labels_agg[2] == labels_agg[3]
+
+    # n_clusters maior que n_samples é limitado ao número de amostras
+    labels_clamped = cl.cluster_embeddings(embs[:2], method="kmeans", n_clusters=10)
+    assert len(set(labels_clamped.tolist())) == 2
+
+    with pytest.raises(ValueError, match="desconhecido"):
+        cl.cluster_embeddings(embs, method="invalido")
+
+
+def test_clustering_pipeline_and_ctfidf_keywords():
+    df = pd.DataFrame(
+        {
+            "mensagem": [
+                "Disjuntor desarmando no painel elétrico",
+                "Curto-circuito no painel elétrico principal",
+                "Vazamento de óleo hidráulico no cilindro",
+                "Pressão baixa no cilindro hidráulico",
+            ]
+        }
+    )
+    embs = np.array(
+        [
+            [1.0, 0.0, 0.0],
+            [0.95, 0.05, 0.0],
+            [0.0, 1.0, 0.0],
+            [0.05, 0.95, 0.0],
+        ],
+        dtype=np.float32,
+    )
+    model = FakeEmbeddingModel({}, dim=3)
+    res = cl.run_clustering_pipeline(
+        df=df,
+        text_column="mensagem",
+        model=model,
+        embeddings=embs,
+        method="agglomerative",
+        n_clusters=2,
+        top_k_terms=2,
+    )
+    assert res["metrics"]["num_grupos"] == 2
+    assert res["metrics"]["total_chamados"] == 4
+    assert all(len(info["palavras_chave"]) >= 1 for info in res["cluster_info"].values())
+
+
+def test_read_csv_bytes_empty_raises_value_error():
+    with pytest.raises(ValueError, match="Não foi possível ler o arquivo CSV"):
+        read_csv_bytes(b"")
+
+
+def test_assign_positional_industrial_labels_validation():
+    from app import _assign_positional_industrial_labels, load_preloaded_industrial_train
+
+    df_ok = pd.DataFrame({"id": [f"M-{i}" for i in range(50)], "descricao": [f"desc {i}" for i in range(50)]})
+    labeled = _assign_positional_industrial_labels(df_ok, "fake.csv")
+    assert len(labeled) == 50
+    assert labeled["equipe"].value_counts().to_dict() == {
+        "Elétrica": 10,
+        "Mecânica": 10,
+        "Automação/CLP": 10,
+        "Hidráulica/Pneumática": 10,
+        "Predial/Utilidades": 10,
+    }
+
+    with pytest.raises(ValueError, match="Estrutura inesperada"):
+        _assign_positional_industrial_labels(pd.DataFrame({"texto": ["a"] * 50}), "bad_cols.csv")
+
+    with pytest.raises(ValueError, match="Quantidade inesperada"):
+        _assign_positional_industrial_labels(df_ok.iloc[:49].copy(), "bad_len.csv")
+
+    # Datasets oficiais versionados devem passar na validação de hash e retornar 100 registros
+    preloaded = load_preloaded_industrial_train()
+    assert preloaded is not None
+    assert len(preloaded) == 100
+
+
+def test_normalize_rows_and_keyword_bonus_and_tie_margin():
+    mat = np.array([[3.0, 4.0], [0.0, 0.0]], dtype=np.float32)
+    normed = cl._normalize_rows(mat)
+    assert np.allclose(normed[0], [0.6, 0.8], atol=1e-6)
+    assert np.allclose(normed[1], [0.0, 0.0], atol=1e-6)
+
+    teams = {
+        "Elétrica": ["disjuntor desarmando"],
+        "Mecânica": ["rolamento travado"],
+    }
+    bonus = cl._compute_keyword_bonus_matrix(
+        ["O disjuntor desarmando parou a linha"],
+        teams,
+        bonus_per_match=0.03,
+        max_bonus=0.06,
+    )
+    assert bonus[0, 0] == pytest.approx(0.03, abs=1e-6)
+    assert bonus[0, 1] == pytest.approx(0.0, abs=1e-6)
+
+    # Empate exato entre dois protótipos -> margem 0.0 p.p. e score relativo 50.0%
+    model = FakeEmbeddingModel({"empate": np.array([1.0, 1.0, 0.0])}, dim=3)
+    centroids = {
+        0: np.array([1.0, 0.0, 0.0], dtype=np.float32),
+        1: np.array([0.0, 1.0, 0.0], dtype=np.float32),
+    }
+    info = {
+        0: {"tema_grupo": "A", "frase_representativa": "a", "quantidade": 1},
+        1: {"tema_grupo": "B", "frase_representativa": "b", "quantidade": 1},
+    }
+    pred = cl.classify_new_ticket("empate", model=model, centroids=centroids, cluster_info=info)
+    assert pred["margem_confianca_pp"] == pytest.approx(0.0, abs=0.1)
+    assert pred["melhor_grupo"]["confianca_calibrada"] == pytest.approx(50.0, abs=0.1)
